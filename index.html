@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6e8df">
+  <meta name="description" content="Небольшая история о тебе, о нас и о моментах, которые хочется сохранить.">
+  <title>Твой день ♥</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/postcard-fix.css">
+  <script defer src="data/site-config.js"></script>
+  <script defer src="data/gallery-data.js"></script>
+  <script defer src="js/counter.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/postcard.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
+
+  <!-- Вступительный экран -->
+  <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+    <div class="intro-decoration intro-decoration--one" aria-hidden="true">♡</div>
+    <div class="intro-decoration intro-decoration--two" aria-hidden="true">✦</div>
+    <div class="intro-decoration intro-decoration--three" aria-hidden="true">☁</div>
+    <div class="intro-decoration intro-decoration--four" aria-hidden="true">♡</div>
+    <div class="intro-content">
+      <p class="eyebrow">маленький альбом воспоминаний</p>
+      <h1 id="intro-title" class="intro-title">Начнем?</h1>
+      <p class="intro-note">Я собрал здесь некоторые моменты, которые хочется сохранить навсегда.<br>Листай, вспоминай и улыбайся.</p>
+      <button class="primary-button" id="start-button" type="button">
+        Открыть наш альбом <span aria-hidden="true">♡</span>
+      </button>
+      <p class="intro-footnote">с любовью, для тебя</p>
+    </div>
+  </section>
+
+  <!-- Основное содержимое скрыто до нажатия «Начнем?» -->
+  <main class="site-content" id="site-content" hidden>
+    <header class="site-header">
+      <a class="brand-mark" href="#story" aria-label="В начало сайта">твой день<span>♥</span></a>
+      <nav class="desktop-navigation" aria-label="Главы альбома">
+        <a href="#story">История</a>
+        <a href="#summer">Лето</a>
+        <a href="#cute">Милые моменты</a>
+        <a href="#her">Она</a>
+        <a href="#funny">Безумства</a>
+        <a href="#postcard">Открытка</a>
+      </nav>
+    </header>
+
+    <section class="story-section theme-section" id="story" data-theme="#F8EBD6">
+      <div class="section-inner story-inner">
+        <p class="eyebrow">несколько страниц нашей истории</p>
+        <h2 class="section-title">Всё началось с нас <span class="title-heart">♡</span></h2>
+        <p class="story-copy">У каждого есть моменты, к которым хочется возвращаться.<br>Я собрал здесь некоторые из наших.</p>
+        <div class="counter-card" aria-live="polite">
+          <span class="counter-label">мы вместе уже</span>
+          <div class="counter-days"><span id="total-days">—</span><small>дней</small></div>
+          <div class="counter-calendar" id="calendar-counter">Загружаем нашу историю…</div>
+          <span class="counter-date">с 21 мая 2025 года</span>
+        </div>
+        <a class="text-link" href="#summer">Перейти к воспоминаниям <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="floating-doodle doodle-sun" aria-hidden="true">☼</span>
+      <span class="floating-doodle doodle-flower" aria-hidden="true">✿</span>
+    </section>
+
+    <section class="chapter-section theme-section" id="summer" data-theme="#F5E8C9" data-gallery="summer">
+      <div class="section-inner">
+        <div class="chapter-heading">
+          <p class="eyebrow">глава первая</p>
+          <h2 class="section-title">Наше лето <span>☼</span></h2>
+          <p class="chapter-description">Тёплые дни, прогулки и моменты, которые хочется пережить ещё раз.</p>
+        </div>
+        <div class="gallery" data-gallery-root="summer">
+          <button class="gallery-arrow gallery-arrow--previous" type="button" data-direction="previous" aria-label="Предыдущая фотография" disabled>‹</button>
+          <div class="gallery-display" data-gallery-display="summer" aria-live="polite">
+            <div class="gallery-empty">
+              <div class="polaroid-placeholder polaroid-placeholder--summer"><span class="placeholder-sun">☼</span><span>Здесь появятся<br>наши летние фотографии</span></div>
+              <p>Пока эта страница ждёт своих воспоминаний.</p>
+            </div>
+          </div>
+          <button class="gallery-arrow gallery-arrow--next" type="button" data-direction="next" aria-label="Следующая фотография" disabled>›</button>
+        </div>
+        <p class="gallery-hint">Слева — прошлое, в центре — сейчас, справа — следующее. Нажми на закрытую карточку, чтобы открыть её.</p>
+      </div>
+      <span class="chapter-sticker sticker-leaf" aria-hidden="true">❧</span>
+      <span class="chapter-sticker sticker-butterfly" aria-hidden="true">୨୧</span>
+    </section>
+
+    <section class="chapter-section theme-section" id="cute" data-theme="#F3DCE7" data-gallery="cute">
+      <div class="section-inner">
+        <div class="chapter-heading">
+          <p class="eyebrow">глава вторая</p>
+          <h2 class="section-title">Милые моменты <span>♡</span></h2>
+          <p class="chapter-description">Объятия, улыбки и то самое чувство, которое не всегда получается описать словами.</p>
+        </div>
+        <div class="gallery" data-gallery-root="cute">
+          <button class="gallery-arrow gallery-arrow--previous" type="button" data-direction="previous" aria-label="Предыдущая фотография" disabled>‹</button>
+          <div class="gallery-display" data-gallery-display="cute" aria-live="polite">
+            <div class="gallery-empty">
+              <div class="polaroid-placeholder polaroid-placeholder--cute"><span class="placeholder-bow">♡</span><span>Здесь появятся<br>наши милые моменты</span></div>
+              <p>Пока эта страница ждёт своих воспоминаний.</p>
+            </div>
+          </div>
+          <button class="gallery-arrow gallery-arrow--next" type="button" data-direction="next" aria-label="Следующая фотография" disabled>›</button>
+        </div>
+        <p class="gallery-hint">Слева — прошлое, в центре — сейчас, справа — следующее. Нажми на закрытую карточку, чтобы открыть её.</p>
+      </div>
+      <span class="chapter-sticker sticker-heart" aria-hidden="true">♡</span>
+      <span class="chapter-sticker sticker-sparkle" aria-hidden="true">✧</span>
+    </section>
+
+    <section class="chapter-section theme-section" id="her" data-theme="#EDE5F4" data-gallery="her">
+      <div class="section-inner">
+        <div class="chapter-heading">
+          <p class="eyebrow">глава третья</p>
+          <h2 class="section-title">Она <span>✿</span></h2>
+          <p class="chapter-description">Немного фотографий той, на которую мне нравится смотреть.</p>
+        </div>
+        <div class="gallery" data-gallery-root="her">
+          <button class="gallery-arrow gallery-arrow--previous" type="button" data-direction="previous" aria-label="Предыдущая фотография" disabled>‹</button>
+          <div class="gallery-display" data-gallery-display="her" aria-live="polite">
+            <div class="gallery-empty">
+              <div class="polaroid-placeholder polaroid-placeholder--her"><span class="placeholder-flower">✿</span><span>Здесь появятся<br>твои фотографии</span></div>
+              <p>Пока эта страница ждёт своих воспоминаний.</p>
+            </div>
+          </div>
+          <button class="gallery-arrow gallery-arrow--next" type="button" data-direction="next" aria-label="Следующая фотография" disabled>›</button>
+        </div>
+        <p class="gallery-hint">Слева — прошлое, в центре — сейчас, справа — следующее. Нажми на закрытую карточку, чтобы открыть её.</p>
+      </div>
+      <span class="chapter-sticker sticker-cloud" aria-hidden="true">☁</span>
+      <span class="chapter-sticker sticker-star" aria-hidden="true">✧</span>
+    </section>
+
+    <section class="chapter-section theme-section" id="funny" data-theme="#E5EFF2" data-gallery="funny">
+      <div class="section-inner">
+        <div class="chapter-heading">
+          <p class="eyebrow">глава четвёртая</p>
+          <h2 class="section-title">Наши безумства <span>☻</span></h2>
+          <p class="chapter-description">Потому что с тобой можно быть собой, смеяться и немного чудить.</p>
+        </div>
+        <div class="gallery" data-gallery-root="funny">
+          <button class="gallery-arrow gallery-arrow--previous" type="button" data-direction="previous" aria-label="Предыдущая фотография" disabled>‹</button>
+          <div class="gallery-display" data-gallery-display="funny" aria-live="polite">
+            <div class="gallery-empty">
+              <div class="polaroid-placeholder polaroid-placeholder--funny"><span class="placeholder-cat">ฅ^•ﻌ•^ฅ</span><span>Здесь появятся<br>наши безумства</span></div>
+              <p>Пока эта страница ждёт своих воспоминаний.</p>
+            </div>
+          </div>
+          <button class="gallery-arrow gallery-arrow--next" type="button" data-direction="next" aria-label="Следующая фотография" disabled>›</button>
+        </div>
+        <p class="gallery-hint">Слева — прошлое, в центре — сейчас, справа — следующее. Нажми на закрытую карточку, чтобы открыть её.</p>
+      </div>
+      <span class="chapter-sticker sticker-cat" aria-hidden="true">ฅ^•ﻌ•^ฅ</span>
+      <span class="chapter-sticker sticker-smile" aria-hidden="true">☻</span>
+    </section>
+
+    <section class="postcard-section theme-section" id="postcard" data-theme="#F4E2E7">
+      <div class="section-inner postcard-inner">
+        <p class="eyebrow">последняя страница</p>
+        <h2 class="section-title">И ещё кое-что для тебя</h2>
+        <p class="chapter-description">Некоторые вещи хочется сказать отдельно.</p>
+        <div class="postcard-scene" id="postcard-scene">
+          <button class="envelope-card" id="envelope-card" type="button" aria-label="Открыть финальную открытку">
+            <span class="envelope-flower" aria-hidden="true">✿</span>
+            <span class="envelope-title">Но особенно<br>важным для меня...</span>
+            <span class="envelope-open-hint">нажми, чтобы открыть ♡</span>
+            <span class="envelope-seal" aria-hidden="true">♥</span>
+          </button>
+          <div class="paper-reveal" id="paper-reveal" hidden>
+            <article class="loose-paper photo-paper">
+              <div class="paper-image-placeholder" id="final-photo-placeholder">
+                <img
+                  id="postcard-photo-image"
+                  class="postcard-photo"
+                  src="assets/postcard/photo.jpg"
+                  alt="Наше особенное воспоминание"
+                  loading="eager"
+                  decoding="async"
+                  hidden
+                >
+                <div class="postcard-image-fallback" id="postcard-photo-fallback">
+                  Твоя особенная фотография
+                  <small>Добавь файл assets/postcard/photo.webp</small>
+                </div>
+              </div>
+              <p class="paper-caption">Один момент, который я хочу сохранить.</p>
+            </article>
+
+            <!-- Внешняя оболочка отвечает за наклон и вылет письма из конверта. -->
+            <div class="letter-paper-shell">
+              <!-- Внутренняя карточка отвечает только за 3D-переворот. -->
+              <article class="loose-paper letter-paper" id="letter-paper" data-side="printed">
+                <div class="letter-paper-inner">
+                  <div class="letter-face letter-face--printed">
+                    <p class="letter-overline">несколько слов от меня</p>
+                    <h3>Моей любимой</h3>
+                    <p class="letter-placeholder-text">
+                      Радость моя!<br>
+                      Поздравляю тебя с совершеннолетием! Пусть твоя жизнь всегда будет яркой и красочной, наполненной счастливыми моментами, тёплыми воспоминаниями и самыми прекрасными оттенками. А я обещаю быть рядом, какими бы красками жизнь ни раскрашивала твой путь.<br><br>
+                      Я люблю тебя! ❤️
+                    </p>
+                    <button class="flip-letter-button" id="flip-letter-button" type="button" aria-pressed="false">
+                      Перевернуть письмо ↻
+                    </button>
+                  </div>
+
+                  <div class="letter-face letter-face--handwritten">
+                    <img
+                      id="handwritten-letter-image"
+                      class="handwritten-letter-image"
+                      src="assets/postcard/handwritten-letter.png"
+                      alt="Рукописное письмо"
+                      loading="eager"
+                      decoding="async"
+                      hidden
+                    >
+                    <div class="handwritten-placeholder" id="handwritten-placeholder">
+                      Здесь будет скан<br>твоего письма
+                      <small>Добавь файл assets/postcard/handwritten-letter.png</small>
+                    </div>
+                    <button
+                      class="flip-letter-button flip-letter-button--back"
+                      id="flip-letter-back-button"
+                      type="button"
+                      aria-pressed="false"
+                    >
+                      Вернуть печатную сторону ↻
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <button class="return-button" id="return-button" type="button" hidden>Вернуться к началу ♡</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Собрано с любовью и самыми тёплыми мыслями.</p>
+      <a href="#story">В начало ↑</a>
+    </footer>
+  </main>
+
+  <!-- Плавающее меню телефона -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-list" aria-label="Открыть оглавление">☰</button>
+    <nav class="mobile-menu-list" id="mobile-menu-list" aria-label="Мобильное оглавление" hidden>
+      <a href="#story">Наша история</a>
+      <a href="#summer">Лето</a>
+      <a href="#cute">Милые моменты</a>
+      <a href="#her">Она</a>
+      <a href="#funny">Наши безумства</a>
+      <a href="#postcard">Финальная открытка</a>
+    </nav>
+  </div>
+
+  <!-- Компактный музыкальный плеер с кольцом прогресса текущего трека. -->
+  <span class="music-track-label" id="music-track-label" aria-hidden="true" hidden></span>
+  <button class="music-button" id="music-button" type="button" aria-label="Включить музыку" title="Включить музыку" aria-pressed="false" hidden>
+    <svg class="music-progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="music-progress-track" cx="32" cy="32" r="29" />
+      <circle class="music-progress-value" id="music-progress" cx="32" cy="32" r="29" />
+    </svg>
+    <span class="music-button-icon" aria-hidden="true">♫</span>
+  </button>
+  <span class="visually-hidden" id="music-status" aria-live="polite">Музыка выключена</span>
+</body>
+</html>

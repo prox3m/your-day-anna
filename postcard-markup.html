@@ -1,0 +1,71 @@
+<!--
+  Replace ONLY the current .paper-reveal block in index.html with this structure.
+  IMPORTANT: Copy your current printed-side text into the marked area below before saving.
+  The two image paths are local project paths; keep the files on your computer.
+-->
+<div class="paper-reveal" id="paper-reveal" hidden>
+  <article class="loose-paper photo-paper">
+    <div class="paper-image-placeholder" id="final-photo-placeholder">
+      <img
+        id="postcard-photo-image"
+        class="postcard-photo"
+        src="assets/postcard/photo.webp"
+        alt="Наше особенное воспоминание"
+        loading="lazy"
+        decoding="async"
+        hidden
+      >
+      <div class="postcard-image-fallback" id="postcard-photo-fallback">
+        Твоя особенная фотография
+        <small>Добавь файл assets/postcard/photo.webp</small>
+      </div>
+    </div>
+    <p class="paper-caption">Один момент, который я хочу сохранить.</p>
+  </article>
+
+  <!-- Этот внешний блок отвечает за наклон и вылет письма из конверта. -->
+  <div class="letter-paper-shell">
+    <!-- Этот article отвечает за сам переворот. -->
+    <article class="loose-paper letter-paper" id="letter-paper" data-side="printed">
+      <div class="letter-paper-inner">
+        <div class="letter-face letter-face--printed">
+          <p class="letter-overline">несколько слов от меня</p>
+          <h3>Моей любимой</h3>
+
+          <!-- ЗАМЕНИ ТЕКСТ НИЖЕ СВОИМ УЖЕ ПОДГОТОВЛЕННЫМ ПИСЬМОМ. -->
+          <p class="letter-placeholder-text">
+            Здесь оставь свой утверждённый текст письма.
+          </p>
+
+          <button class="flip-letter-button" id="flip-letter-button" type="button" aria-pressed="false">
+            Перевернуть письмо ↻
+          </button>
+        </div>
+
+        <div class="letter-face letter-face--handwritten">
+          <img
+            id="handwritten-letter-image"
+            class="handwritten-letter-image"
+            src="assets/postcard/handwritten-letter.webp"
+            alt="Рукописное письмо"
+            loading="lazy"
+            decoding="async"
+            hidden
+          >
+          <div class="handwritten-placeholder" id="handwritten-placeholder">
+            Здесь будет скан<br>твоего письма
+            <small>Добавь assets/postcard/handwritten-letter.webp</small>
+          </div>
+          <button
+            class="flip-letter-button flip-letter-button--back"
+            id="flip-letter-back-button"
+            type="button"
+            aria-pressed="false"
+          >
+            Вернуть печатную сторону ↻
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

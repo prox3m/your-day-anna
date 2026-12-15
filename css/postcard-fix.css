@@ -1,0 +1,222 @@
+/* YourDay v0.8 — postcard animation and two-sided letter fix.
+   Load this stylesheet AFTER style.css, animations.css and responsive.css. */
+
+/* The wrapper owns the paper's 15-degree tilt and entrance animation.
+   The inner card owns only the 3D flip. These transforms no longer compete. */
+.letter-paper-shell {
+  --letter-tilt: 15deg;
+  position: relative;
+  width: min(100%, 330px);
+  min-height: 350px;
+  margin: auto;
+  transform: rotateZ(var(--letter-tilt));
+  transform-origin: center center;
+  animation: none;
+}
+
+#letter-paper,
+#letter-paper.is-flipped {
+  position: relative;
+  width: 100%;
+  min-height: 350px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  transform: none !important;
+  transform-style: flat;
+  animation: none !important;
+}
+
+#letter-paper .letter-paper-inner {
+  position: relative;
+  width: 100%;
+  min-height: 350px;
+  transform: rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
+
+#letter-paper.is-flipped .letter-paper-inner {
+  transform: rotateY(180deg);
+}
+
+#letter-paper .letter-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(157, 125, 111, .14);
+  border-radius: 2px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+#letter-paper .letter-face--printed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 20px 22px 48px;
+  background: #fffdf7;
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+#letter-paper .letter-face--handwritten {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px 48px;
+  background: #f8f0df;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Back-face image: it remains upright because only the inner card flips. */
+.handwritten-letter-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 270px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.handwritten-letter-image[hidden],
+#postcard-photo-image[hidden],
+#postcard-photo-fallback[hidden],
+#handwritten-placeholder[hidden] {
+  display: none !important;
+}
+
+#letter-paper .handwritten-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 220px;
+  color: #927d69;
+  font: 1.35rem/1.5 var(--font-hand);
+  text-align: center;
+}
+
+#letter-paper .flip-letter-button--back {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* The photo card and the letter fly out of the envelope independently. */
+#paper-reveal[hidden] {
+  display: none !important;
+}
+
+#paper-reveal .photo-paper {
+  animation: none;
+}
+
+.letter-paper-shell {
+  animation: none;
+}
+
+#paper-reveal.is-opening .photo-paper {
+  animation: postcard-photo-from-envelope 850ms cubic-bezier(.18, .72, .24, 1) both;
+}
+
+#paper-reveal.is-opening .letter-paper-shell {
+  animation: postcard-letter-from-envelope 900ms cubic-bezier(.18, .72, .24, 1) both;
+}
+
+@keyframes postcard-photo-from-envelope {
+  0% {
+    opacity: 0;
+    transform: translate(-75px, 85px) rotate(-16deg) scale(.78);
+  }
+  72% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes postcard-letter-from-envelope {
+  0% {
+    opacity: 0;
+    transform: translate(75px, 85px) rotate(27deg) scale(.78);
+  }
+  72% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(var(--letter-tilt)) scale(1);
+  }
+}
+
+/* Photo and scan placeholders switch to the real local images when available. */
+.postcard-photo {
+  display: block;
+  width: 100%;
+  height: 265px;
+  object-fit: contain;
+  object-position: center;
+}
+
+#final-photo-placeholder {
+  min-height: 265px;
+}
+
+#final-photo-placeholder .postcard-image-fallback {
+  color: #a48a8e;
+  font: 1.25rem var(--font-hand);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .letter-paper-shell {
+    width: 250px;
+    min-height: 300px;
+  }
+
+  #letter-paper,
+  #letter-paper .letter-paper-inner {
+    min-height: 300px;
+  }
+
+  #letter-paper .letter-face--printed {
+    padding: 16px 16px 42px;
+    gap: 4px;
+  }
+
+  #letter-paper .letter-face--printed h3 { font-size: 1.8rem; }
+  #letter-paper .letter-placeholder-text { font-size: .78rem; line-height: 1.42; }
+
+  .handwritten-letter-image { max-height: 225px; }
+  #letter-paper .handwritten-placeholder { min-height: 190px; font-size: 1.15rem; }
+  .postcard-photo { height: 245px; }
+}
+
+@media (max-width: 720px) and (orientation: landscape) {
+  .letter-paper-shell {
+    width: 230px;
+    min-height: 290px;
+  }
+
+  #letter-paper,
+  #letter-paper .letter-paper-inner {
+    min-height: 290px;
+  }
+
+  #letter-paper .letter-face { padding: 17px 15px 44px; }
+  .handwritten-letter-image { max-height: 185px; }
+  #letter-paper .handwritten-placeholder { min-height: 165px; }
+  .postcard-photo { height: 205px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #letter-paper .letter-paper-inner { transition-duration: .01ms; }
+  #paper-reveal.is-opening .photo-paper,
+  #paper-reveal.is-opening .letter-paper-shell { animation-duration: .01ms; }
+}

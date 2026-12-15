@@ -1,0 +1,24 @@
+@keyframes intro-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes content-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float-gently { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+@keyframes photo-leave-left { to { opacity: 0; transform: translateX(-65px) rotate(-5deg); } }
+@keyframes photo-enter-right { from { opacity: 0; transform: translateX(65px) rotate(5deg); } to { opacity: 1; transform: translateX(0) rotate(-1deg); } }
+@keyframes photo-enter-left { from { opacity: 0; transform: translateX(-65px) rotate(-5deg); } to { opacity: 1; transform: translateX(0) rotate(-1deg); } }
+@keyframes cover-open { 0% { opacity: 0; transform: scale(.9) rotate(3deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12) rotate(-4deg); } }
+@keyframes photo-reveal { from { opacity: 0; transform: translateY(14px) scale(.94) rotate(2deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); } }
+@keyframes paper-from-left { from { opacity: 0; transform: translate(-50px, 70px) rotate(-14deg) scale(.8); } to { opacity: 1; transform: translate(0,0) rotate(-3deg) scale(1); } }
+@keyframes paper-from-right { from { opacity: 0; transform: translate(50px, 70px) rotate(14deg) scale(.8); } to { opacity: 1; transform: translate(0,0) rotate(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+.intro-screen--leaving { animation: intro-fade-out 430ms ease both; }
+.envelope-card.is-closing { animation: envelope-close 350ms ease both; }
+.paper-reveal.is-folding { animation: paper-fold-away 500ms ease both; }
+@keyframes intro-fade-out { to { opacity: 0; transform: scale(1.025); } }
+@keyframes envelope-close { to { opacity: 0; transform: translateY(24px) scale(.92) rotateX(12deg); } }
+@keyframes paper-fold-away { to { opacity: 0; transform: scale(.75) translateY(35px); } }
+
+@keyframes letter-paper-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
